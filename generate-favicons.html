@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Generate Favicons from SVG</title>
+  <style>
+    body { font-family: system-ui; padding: 2rem; max-width: 800px; margin: 0 auto; }
+    .size { margin: 1rem 0; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    label { min-width: 100px; font-weight: 500; }
+    canvas { border: 1px solid #ddd; background: #0a0a0f; }
+    button { padding: 0.75rem 1.5rem; background: #00e5a0; color: #0a0a0f; border: none; border-radius: 4px; font-weight: 600; cursor: pointer; }
+    button:hover { opacity: 0.9; }
+    a { display: inline-block; margin: 0.5rem 0.5rem 0.5rem 0; padding: 0.5rem 1rem; background: #1e1e2e; color: #00e5a0; text-decoration: none; border-radius: 4px; font-size: 0.875rem; }
+    .downloads { margin-top: 2rem; }
+  </style>
+</head>
+<body>
+  <h1>Generate PNG Favicons from logo.svg</h1>
+  <p>Click "Generate All" to create all required PNG sizes. Then right-click each canvas → "Save image as..." to download.</p>
+  
+  <button onclick="generateAll()">Generate All Sizes</button>
+  
+  <div id="canvases"></div>
+  
+  <div class="downloads">
+    <h3>Required files:</h3>
+    <ul>
+      <li><code>logo-16.png</code> (16×16) — favicon</li>
+      <li><code>logo-32.png</code> (32×32) — favicon</li>
+      <li><code>logo-180.png</code> (180×180) — Apple touch icon</li>
+      <li><code>logo-192.png</code> (192×192) — PWA icon</li>
+      <li><code>logo-512.png</code> (512×512) — PWA icon</li>
+    </ul>
+  </div>
+
+  <script>
+    const sizes = [16, 32, 180, 192, 512];
+    const container = document.getElementById('canvases');
+    
+    async function generateAll() {
+      const svgResponse = await fetch('logo.svg');
+      const svgText = await svgResponse.text();
+      const svgBlob = new Blob([svgText], { type: 'image/svg+xml' });
+      const svgUrl = URL.createObjectURL(svgBlob);
+      
+      const img = new Image();
+      img.src = svgUrl;
+      img.onload = () => {
+        sizes.forEach(size => {
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, size, size);
+          
+          const wrapper = document.createElement('div');
+          wrapper.className = 'size';
+          wrapper.innerHTML = `<label>${size}×${size}</label>`;
+          wrapper.appendChild(canvas);
+          
+          const link = document.createElement('a');
+          link.href = canvas.toDataURL('image/png');
+          link.download = `logo-${size}.png`;
+          link.textContent = 'Download';
+          wrapper.appendChild(link);
+          
+          container.appendChild(wrapper);
+        });
+        URL.revokeObjectURL(svgUrl);
+      };
+    }
+  </script>
+</body>
+</html>

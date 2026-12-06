@@ -8,6 +8,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="logo-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="logo-16.png">
+  <link rel="apple-touch-icon" href="logo-180.png">
+  <link rel="manifest" href="site.webmanifest">
   <style>
     :root {
       --bg: #0a0a0f;
@@ -94,6 +99,17 @@
     }
 
     .nav-brand span { color: var(--accent); }
+
+    .nav-logo {
+      height: 36px;
+      width: auto;
+      filter: drop-shadow(0 2px 8px rgba(0, 229, 160, 0.3));
+      transition: filter 0.3s var(--ease);
+    }
+
+    .nav-brand:hover .nav-logo {
+      filter: drop-shadow(0 4px 16px rgba(0, 229, 160, 0.5));
+    }
 
     .nav-links { display: flex; gap: 2.5rem; list-style: none; }
 
@@ -255,6 +271,20 @@
     }
 
     .hero-scroll svg { width: 24px; height: 24px; }
+
+    .hero-logo {
+      margin-bottom: 1.5rem;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .hero-logo img {
+      filter: drop-shadow(0 8px 32px rgba(0, 229, 160, 0.25));
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
 
     /* Sections */
     .section {
@@ -714,9 +744,23 @@
       font-weight: 700;
       font-size: 1.25rem;
       letter-spacing: 0.05em;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
     }
 
     .footer-brand span { color: var(--accent); }
+
+    .footer-brand img {
+      height: 40px;
+      width: auto;
+      filter: drop-shadow(0 2px 8px rgba(0, 229, 160, 0.2));
+      transition: filter 0.3s var(--ease);
+    }
+
+    .footer-brand:hover img {
+      filter: drop-shadow(0 4px 16px rgba(0, 229, 160, 0.4));
+    }
 
     .footer-social { display: flex; gap: 1rem; }
 
@@ -797,7 +841,7 @@
     <!-- Navigation -->
     <nav class="nav" role="navigation" aria-label="Main navigation">
       <a href="#" class="nav-brand" aria-label="unique._edit_z home">
-        unique<span>._edit_z</span>
+        <img src="logo-horizontal.svg" alt="" class="nav-logo" width="140" height="28" loading="lazy">
       </a>
       <ul class="nav-links">
         <li><a href="#work">Work</a></li>
@@ -811,6 +855,9 @@
     <!-- Hero -->
     <header class="hero" id="home">
       <div class="hero-content">
+        <div class="hero-logo reveal" aria-hidden="true">
+          <img src="logo.svg" alt="" width="120" height="120" loading="lazy">
+        </div>
         <div class="hero-badge">Available for freelance</div>
         <h1>
           Video Editor &<br>
@@ -1033,7 +1080,9 @@
     <!-- Footer -->
     <footer class="footer" role="contentinfo">
       <div class="footer-grid">
-        <div class="footer-brand">unique<span>._edit_z</span></div>
+        <a href="#" class="footer-brand" aria-label="unique._edit_z home">
+          <img src="logo-horizontal.svg" alt="" width="160" height="32" loading="lazy">
+        </a>
         <div class="footer-social">
           <a href="https://instagram.com/unique._edit_z" target="_blank" rel="noopener" aria-label="Instagram">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>

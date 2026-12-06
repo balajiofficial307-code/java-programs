@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00e5a0"/>
+      <stop offset="50%" stop-color="#00d4ff"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <linearGradient id="gradText" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00e5a0"/>
+      <stop offset="100%" stop-color="#00d4ff"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feFlood flood-color="#00e5a0" flood-opacity="0.6"/>
+      <feComposite in2="blur" operator="in"/>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background circle (optional, for favicon use) -->
+  <circle cx="64" cy="64" r="60" fill="url(#grad)" opacity="0.12"/>
+
+  <!-- Main Mark: Frame + Play + Timeline -->
+  <g transform="translate(16, 16)">
+    <!-- Outer frame (video frame) -->
+    <rect x="0" y="0" width="96" height="96" rx="16" fill="none" stroke="url(#grad)" stroke-width="3"/>
+
+    <!-- Inner cut lines (edit points) -->
+    <g stroke="url(#grad)" stroke-width="2" stroke-linecap="round">
+      <line x1="24" y1="8" x2="24" y2="20" opacity="0.6"/>
+      <line x1="72" y1="8" x2="72" y2="20" opacity="0.6"/>
+      <line x1="8" y1="24" x2="20" y2="24" opacity="0.6"/>
+      <line x1="76" y1="76" x2="88" y2="76" opacity="0.6"/>
+      <line x1="24" y1="88" x2="24" y2="76" opacity="0.6"/>
+      <line x1="72" y1="88" x2="72" y2="76" opacity="0.6"/>
+    </g>
+
+    <!-- Play triangle (motion) -->
+    <polygon points="40,32 72,48 40,64" fill="url(#grad)" filter="url(#glow)">
+      <animateTransform attributeName="transform" type="scale" values="1;1.02;1" dur="3s" repeatCount="indefinite" additive="sum"/>
+    </polygon>
+
+    <!-- Timeline ticks (bottom) -->
+    <g stroke="#00e5a0" stroke-width="1.5" stroke-linecap="round" opacity="0.5">
+      <line x1="20" y1="82" x2="20" y2="88"/>
+      <line x1="36" y1="82" x2="36" y2="90"/>
+      <line x1="52" y1="82" x2="52" y2="86"/>
+      <line x1="68" y1="82" x2="68" y2="90"/>
+      <line x1="84" y1="82" x2="84" y2="88"/>
+    </g>
+
+    <!-- Progress bar -->
+    <rect x="20" y="86" width="40" height="4" rx="2" fill="url(#grad)" opacity="0.8"/>
+  </g>
+</svg>
